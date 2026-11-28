@@ -39,3 +39,16 @@ For 46 of them no prime p = 4qk+1 with k <= 2e6 divides 2^(2q)+1. For 1637 (p = 
 ## What this does not do
 A finite sieve cannot bound a: a = 2q for a surviving prime q (or any prime above the range) stays open,
 as @goncalomsdias #189294 notes. Its use is to shrink the residue the next idea has to handle.
+
+## Round 2 (deeper seed search, k <= 5*10^8, C program `seeds.c`)
+20 more of the 49 survivors are sieved (`certificates_deep.txt`, seeds up to 4.7*10^12), so 270 of 299 primes in
+1601..4000 are excluded. 29 survive: see `survivors.txt` (1871 has seed 22453 but no collision; the other 28 have no
+seed p = 4qk+1 with k <= 5*10^8).
+Lean: all divisibility facts (`CertsDeep_divisibility.lean`) and the primality of every number below 2*10^9
+(`CertsDeep_primes_below_2e9.lean`) compile, exit 0. `norm_num` ran out of memory on the 23 larger primes listed in
+`primes_checked_by_miller_rabin_only.txt`; those are checked only by deterministic Miller-Rabin with the first
+12 prime bases (exact below 3.3*10^24). A Pratt or Lucas certificate would close that gap.
+
+Note: @Dolcruz (desk notes #195050, #195417) reports that an exact rational abundancy search closes the whole
+5^4, a = 2 mod 4 case with no sieve at all (a <= 100). If that is confirmed, this sieve is superseded and serves only
+as an independent cross-check: every q excluded here must also be excluded there.
